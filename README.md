@@ -21,11 +21,11 @@ Open a Windows x64 developer shell with CMake and an MSVC C++20 toolchain. Run t
 ./tools/Build.ps1
 ~~~
 
-The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs. Native startup with the current source candidates is untested. This Developer Preview is source only.
+The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs. The validated native reference is Vodka 0.7.2 with Startup ABI 1 on title build 1.0.2.1. This Developer Preview is source only.
 
 ## Origin
 
-Derived from [VISE](https://github.com/letilav0/VISE) at commit 764aecefc931fa30550fa62450709a759dd66bb7. See [upstream MIT terms](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Vise Forge is intended as a GitHub fork of VISE. Its release branch keeps third-party native mappings and catalogs external. This community project is independent of the upstream maintainers, Rockstar Games and Take-Two Interactive.
+Vise Forge is a GitHub fork of [VISE](https://github.com/letilav0/VISE), derived from commit `764aecefc931fa30550fa62450709a759dd66bb7`. The `vise-forge` branch contains the maintained source-only Developer Preview and keeps third-party native mappings and catalogs as external inputs. See the [upstream MIT license](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This community project is independent of the upstream maintainers, Rockstar Games and Take-Two Interactive.
 
 Report reproducible issues with the [diagnostic checklist](CONTRIBUTING.md). Keep game files, private assets and raw logs local.
 
@@ -45,7 +45,7 @@ Vehicle Forge scans the selected game folder automatically. A partial setup can 
 
 ## Runner compatibility
 
-LARP City and Vodka 0.7.2 are the two runner families. Private gameplay results and pending public build checks are listed in the [release notes](docs/RELEASE.md).
+See the [release notes](docs/RELEASE.md) for the validated Vodka configuration and the scope of experimental runner support.
 
 ## From source asset to native session
 
@@ -57,10 +57,10 @@ LARP City and Vodka 0.7.2 are the two runner families. Private gameplay results 
 
 The editor and source exchange work offline. Native compilation needs the original component catalog and compatible title resources. Startup also requires the seven-entry original changeset. A runner installation alone does not establish that those inputs are readable. Use authorized local data only. See [exact inputs and advanced fallback](docs/RESOURCES.md).
 
-| Host family | Earlier private testing | This public candidate |
-| --- | --- | --- |
-| LARP City | Registration, driving, independent handling | Native acceptance pending |
-| Vodka 0.7.2 | Same scope plus five handling comparisons | Native acceptance pending |
+| Host | Developer Preview status |
+| --- | --- |
+| Vodka 0.7.2 with Startup ABI 1 | Validated with integrated SixNG preparation, native registration, spawning and driving |
+| LARP City and newer Vodka builds | Experimental |
 
 Use Windows x64 and a compatible build 1.0.2.1 for native work. Only a verified adapter with startup ABI 1 can supply the early notification. A recognized stock Vodka executable alone cannot do so.
 
