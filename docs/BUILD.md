@@ -15,7 +15,7 @@ The offline build includes the core, test hosts, menu, VFS and input plugins. Fo
 The helper checks the file contents and refuses conflicting destinations. Keep both local profiles out of Git. The five tests requiring them cover the profile directory, native map, ABI regression and code locator. A successful offline build alone cannot certify a host or registration path.
 
 
-Prepare the [seven local native inputs](EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source ZIP carries no copy of those headers.
+Prepare the [five local native inputs](EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source ZIP carries no copy of those headers.
 
 ## Reproduce the local profiles
 

@@ -18,3 +18,5 @@ The generator comment in sdk/include/vise_natives.hpp credits
 snapshot for that generated table. The release review keeps the table and
 its built consumers on hold. Build-specific observations and native
 inspection code have separate provenance from those imported names.
+
+The explosion-tag and small object compatibility headers are kept under the VISE upstream MIT notice. They describe numeric enum and engine-interface observations along with VISE lookup code. The externally supplied ped catalog used by the object helper keeps its separate Kerosene attribution. The broader vehicle and landmark catalogs remain local build inputs alongside the generated native mapping, ped and wardrobe headers.

@@ -27,7 +27,5 @@ natives.1.0.2.1.json
 /sdk/include/vise_natives.hpp
 /plugins/vise-menu/src/vehicle_catalog.hpp
 /plugins/vise-menu/src/leonida_landmarks.hpp
-/plugins/vise-menu/src/explosion_catalog.hpp
-/plugins/vise-menu/src/object_ped_catalog.hpp
 /plugins/vise-menu/src/ped_catalog_data.hpp
 /plugins/vise-menu/src/wardrobe_catalog_data.hpp

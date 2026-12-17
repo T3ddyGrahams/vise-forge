@@ -5,8 +5,6 @@
     "sdk/include/vise_natives.hpp": "7acf7f0fa7ca731e9c48083254a325a47247fa61795736c1f43e6efca8456108",
     "plugins/vise-menu/src/vehicle_catalog.hpp": "760697f747d86408d1e9892571a2dca2a8cf1b1263081147c3bd6bf64e3e1c8a",
     "plugins/vise-menu/src/leonida_landmarks.hpp": "41e9f272a811bffb615f6c4e5c3cf1610ea151ae22125d20ae49d0221413de3c",
-    "plugins/vise-menu/src/explosion_catalog.hpp": "283b35ef248a797178763cf146c5e865aad53cf318c747e4ffd782d3a8235a83",
-    "plugins/vise-menu/src/object_ped_catalog.hpp": "3bc7737581f62fb75777c9e49c03141d83a761e1a9885a03f5af55d4cb34a987",
     "plugins/vise-menu/src/ped_catalog_data.hpp": "a3e6032f39b68f2f100f316cb2423be4dca16023ecddf3ebacb3df9b82cb7458",
     "plugins/vise-menu/src/wardrobe_catalog_data.hpp": "65cbf77095316f192eb1015920932289e9bbb571a0808cb1a60f8ffa3a1e5b36"
   }

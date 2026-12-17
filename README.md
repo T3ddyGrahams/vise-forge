@@ -11,7 +11,7 @@ Vise Forge connects installed [Vehicle Forge](https://github.com/zexrox/vehicle-
 ![Vise Forge menu rendered by the offline C++ preview fixture](assets/branding/menu.png)
 
 
-Prepare the [seven local native inputs](docs/EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source ZIP carries no copy of those headers.
+Prepare the [five local native inputs](docs/EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source ZIP carries no copy of those headers.
 
 ## Build the offline host
 
