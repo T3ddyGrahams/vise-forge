@@ -11,7 +11,7 @@ Vise Forge connects installed [Vehicle Forge](https://github.com/zexrox/vehicle-
 ![Vise Forge menu rendered by the offline C++ preview fixture](assets/branding/menu.png)
 
 
-Prepare the [five local native inputs](docs/EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source ZIP carries no copy of those headers.
+Prepare the [five local native inputs](docs/EXTERNAL_NATIVE_INPUTS.md) before running CMake. The source repository keeps those headers external.
 
 ## Build the offline host
 
@@ -21,11 +21,11 @@ Open a Windows x64 developer shell with CMake and an MSVC C++20 toolchain. Run t
 ./tools/Build.ps1
 ~~~
 
-The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs. Native startup with the companion release builds is pending. Distribution is on hold.
+The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs. Native startup with the current source candidates is untested. This Developer Preview is source only.
 
 ## Origin
 
-Derived from [VISE](https://github.com/letilav0/VISE) at commit 764aecefc931fa30550fa62450709a759dd66bb7. See [upstream MIT terms](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This community fork is independent of the upstream maintainers, Rockstar Games and Take-Two Interactive.
+Derived from [VISE](https://github.com/letilav0/VISE) at commit 764aecefc931fa30550fa62450709a759dd66bb7. See [upstream MIT terms](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This independent derivative uses a clean source history while redistribution rights for upstream native mapping data remain unverified. It has no affiliation with the upstream maintainers, Rockstar Games or Take-Two Interactive.
 
 Report reproducible issues with the [diagnostic checklist](CONTRIBUTING.md). Keep game files, private assets and raw logs local.
 
