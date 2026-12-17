@@ -2,11 +2,13 @@
 
 ![Vise Forge](https://raw.githubusercontent.com/zexrox/vise-forge/b8b22c12710a698cc28fae539cdcd3eb29322183/assets/branding/banner.svg)
 
-**Developer Preview · v0.1.0-dev.1 · Windows x64 · VISE ABI v1**
+**Source-only Developer Preview · v0.1.0-dev.1 · Windows x64 · [MIT](LICENSE)**
 
 [Build](docs/BUILD.md) · [Startup contract](docs/ARCHITECTURE.md) · [Integration](docs/GETTING_STARTED.md) · [Contribute](CONTRIBUTING.md)
 
 Vise Forge connects installed [Vehicle Forge](https://github.com/zexrox/vehicle-forge) packages to an in-game add-on menu. The core coordinates startup with an optional host adapter. The menu reads local vehicle identities, requests models and tracks the vehicles it creates.
+
+The default `vise-forge` branch contains this implementation. Build it locally using the [Vise Forge build guide](docs/BUILD.md). [Upstream VISE downloads](https://github.com/letilav0/VISE/releases) and upstream compatibility information apply to letilav0's VISE. For this fork, use the [Vise Forge compatibility notes](docs/RELEASE.md).
 
 ![Vise Forge menu rendered by the offline C++ preview fixture](assets/branding/menu.png)
 
@@ -21,7 +23,7 @@ Open a Windows x64 developer shell with CMake and an MSVC C++20 toolchain. Run t
 ./tools/Build.ps1
 ~~~
 
-The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs. The validated native reference is Vodka 0.7.2 with Startup ABI 1 on title build 1.0.2.1. This Developer Preview is source only.
+The default test run reports the portable subset. The [full suite](docs/BUILD.md) requires matching, independently authorized local profile inputs.
 
 ## Origin
 
@@ -41,11 +43,16 @@ Report reproducible issues with the [diagnostic checklist](CONTRIBUTING.md). Kee
 
 Use the shared Vehicle Forge profile or configure Vise Forge independently with tools/Prepare-Profiles.ps1. The build profile and native mappings are user-provided. They stay in a per-user cache outside this checkout. The portable tests run without them. Gameplay needs an authorized host and verified native inputs. See [local setup and storage](docs/RESOURCES.md).
 
-Vehicle Forge scans the selected game folder automatically. A partial setup can supply stock references without enabling native startup. See [required original resources](docs/RESOURCES.md).
+Use [Vehicle Forge's GameData setup](https://github.com/zexrox/vehicle-forge/blob/main/docs/RESOURCES.md) for the integrated SixNG reader and compilation. A partial setup can supply stock references before native startup is available.
 
 ## Runner compatibility
 
-See the [release notes](docs/RELEASE.md) for the validated Vodka configuration and the scope of experimental runner support.
+| Host | Developer Preview status |
+| --- | --- |
+| Vodka 0.7.2 with Startup ABI 1 and title build 1.0.2.1 | Validated with integrated SixNG preparation, native registration, spawning and driving |
+| LARP City and newer Vodka builds | Experimental |
+
+The stock Vodka executable does not provide the early startup notification. See the [release notes](docs/RELEASE.md) for the acceptance scope.
 
 ## From source asset to native session
 
@@ -54,15 +61,6 @@ See the [release notes](docs/RELEASE.md) for the validated Vodka configuration a
 ![Component boundaries](assets/branding/architecture.svg)
 
 ![Startup lifecycle](assets/branding/lifecycle.svg)
-
-The editor and source exchange work offline. Native compilation needs the original component catalog and compatible title resources. Startup also requires the seven-entry original changeset. A runner installation alone does not establish that those inputs are readable. Use authorized local data only. See [exact inputs and advanced fallback](docs/RESOURCES.md).
-
-| Host | Developer Preview status |
-| --- | --- |
-| Vodka 0.7.2 with Startup ABI 1 | Validated with integrated SixNG preparation, native registration, spawning and driving |
-| LARP City and newer Vodka builds | Experimental |
-
-Use Windows x64 and a compatible build 1.0.2.1 for native work. Only a verified adapter with startup ABI 1 can supply the early notification. A recognized stock Vodka executable alone cannot do so.
 
 [Developer quick start](docs/DEVELOPER.md) · [Interfaces](docs/API.md) · [Windows build](docs/BUILD.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Release notes](docs/RELEASE.md)
 
