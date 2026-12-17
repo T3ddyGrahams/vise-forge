@@ -1,0 +1,33 @@
+/profiles/1.0.2.1.json
+/profiles/natives.1.0.2.1.json
+/build/
+*.pdb
+*.dll
+*.asi
+*.exe
+
+# Never check in local game data or profile caches
+GameData/
+References/
+profiles-v1.json
+reference-*.json
+multi-host.json
+1.0.2.1.json
+natives.1.0.2.1.json
+*.rpf
+*.zmt
+*.zft
+*.meta
+*.pso
+*.vadd
+*.glb
+*.gltf
+
+# Materialized only from the locally authorized upstream checkout
+/sdk/include/vise_natives.hpp
+/plugins/vise-menu/src/vehicle_catalog.hpp
+/plugins/vise-menu/src/leonida_landmarks.hpp
+/plugins/vise-menu/src/explosion_catalog.hpp
+/plugins/vise-menu/src/object_ped_catalog.hpp
+/plugins/vise-menu/src/ped_catalog_data.hpp
+/plugins/vise-menu/src/wardrobe_catalog_data.hpp

@@ -1,0 +1,22 @@
+name: Windows checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - run: ./tools/Test-Profiles.ps1
+      - name: Check patch whitespace and tracked inputs
+        shell: pwsh
+        run: |
+          git -c core.whitespace=cr-at-eol diff --check HEAD
+          if ($LASTEXITCODE) { throw 'Whitespace check failed' }
+          if (git ls-files | Select-String '\.(rpf|asi|zft|exe|dll|pso)$|profiles-v1.json') { throw 'Unexpected resource' }
+          $manifest = Get-Content tools/native-headers.json -Raw | ConvertFrom-Json
+          foreach ($item in $manifest.headers.PSObject.Properties) {
+            if (Test-Path -LiteralPath $item.Name) { throw 'External header included in source checkout' }
+          }
