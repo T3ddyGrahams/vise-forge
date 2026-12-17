@@ -1,21 +1,24 @@
 # Developer review 0.1.0-dev.1
 
-| Runner | Private registration, spawn, drive and independent handling | Private extended handling comparisons | Sanitized native builds |
+| Runner | Historical private gameplay | Developer Preview status | Current source build evidence |
 | --- | --- | --- | --- |
-| LARP City | PASS | NOT TESTED | NOT TESTED |
-| Vodka 0.7.2 | PASS | Five comparisons performed | ABI-1 candidate drove Kestrel; 328 native identities verified again after restart |
+| LARP City | PASS | Experimental | Current pairing not tested in gameplay |
+| Vodka 0.7.2 | PASS | Validated reference for the workflow below | Fresh ABI-1 pairing spawned and seated the driver in Kestrel. Driving was confirmed in the isolated game session. All 327 stock models and Kestrel were valid after restart and again after spawning. |
+| Vodka 0.7.7 development | Not tested | Experimental | Patch applicability checked on commit `6a4f304` |
 
 The historical console reference profile identifies LARP City. Existing profile keys and user labels stay valid. A family name alone does not grant startup capabilities. Check the exact host fingerprint, adapter ABI 1, title build 1.0.2.1 and component fingerprints. The recognized stock Vodka executable lacks synchronous notification. Its adapter-enabled variant is part of the same family.
 
 ## Local preparation
 
-The compiler uses the original component catalog to link native components. Package compilation can proceed without the original startup XML once all other compiler inputs are ready. Compile + Install and startup assembly still check both originals. Preserve an isolated copy for runner testing. See [resource preparation](RESOURCES.md).
+Use the authorized VISE headers and two prepared native profiles for the local build. Vehicle Forge needs matching authorized title data for 1.0.2.1 and the original startup XML for installation and startup. Developers can supply an authorized indexed SixNG export or a verified loose export to Vehicle Forge. Use a separate game copy for native testing. See [resource preparation](RESOURCES.md).
 
 ## Contributor checks
 
 Use a fresh checkout and an empty local configuration. Record the commit, tool versions, passed and skipped tests and the exact offline or native scope. Test missing inputs and an incompatible executable before reporting startup support. Keep generated caches, full logs with local paths, private packages and game inputs out of contributions.
 
-This Developer Preview is source only. The current Vodka pairing has a native Kestrel run. The current LARP City pairing remains untested. Keep builds local.
+This Developer Preview is source only. The initial reference target is Vodka 0.7.2 with startup ABI 1 on title build 1.0.2.1. Vodka 0.7.7 and LARP City remain experimental and are outside the initial gameplay acceptance scope.
+
+The fresh local build used the Vehicle Forge workflow at `a0ac8ff` and Vise Forge at `171772a`. Kestrel's independent handling key `285556f0` was verified in the staged catalog and startup binding. The native startup log confirmed registration of the add-on handling resource. The serialized engine-inertia value was 0.30 for Kestrel and remained 0.165 for Phoenix. This validates the independent-handling package and its use in the driving session. Live numeric parameter readback and comparative driving measurements remain outside this acceptance.
 
 ## Installation, verification and recovery
 
