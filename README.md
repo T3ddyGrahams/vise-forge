@@ -25,7 +25,7 @@ The default test run reports the portable subset. The [full suite](docs/BUILD.md
 
 ## Origin
 
-Derived from [VISE](https://github.com/letilav0/VISE) at commit 764aecefc931fa30550fa62450709a759dd66bb7. See [upstream MIT terms](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). This independent derivative uses a clean source history while redistribution rights for upstream native mapping data remain unverified. It has no affiliation with the upstream maintainers, Rockstar Games or Take-Two Interactive.
+Derived from [VISE](https://github.com/letilav0/VISE) at commit 764aecefc931fa30550fa62450709a759dd66bb7. See [upstream MIT terms](LICENSE.upstream), [changes](CHANGELOG.md) and [third-party notices](THIRD_PARTY_NOTICES.md). Vise Forge is intended as a GitHub fork of VISE. Its release branch keeps third-party native mappings and catalogs external. This community project is independent of the upstream maintainers, Rockstar Games and Take-Two Interactive.
 
 Report reproducible issues with the [diagnostic checklist](CONTRIBUTING.md). Keep game files, private assets and raw logs local.
 
