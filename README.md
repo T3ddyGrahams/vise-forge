@@ -8,6 +8,8 @@
 
 [Roadmap](ROADMAP.md) · [Issues](https://github.com/zexrox/vise-forge/issues) · [P0 issues](https://github.com/zexrox/vise-forge/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22priority%3A%20P0%22) · [Good first issues](https://github.com/zexrox/vise-forge/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
 
+The immediate roadmap focuses on essential native add-on behavior, reliable runner and title compatibility, and a simpler setup and add-on workflow for players. GTA V conversion and additional import formats are P2 in Vehicle Forge.
+
 Vise Forge connects installed [Vehicle Forge](https://github.com/zexrox/vehicle-forge) packages to an in-game add-on menu. The core coordinates startup with an optional host adapter. The menu reads local vehicle identities, requests models and tracks the vehicles it creates.
 
 The default `vise-forge` branch contains this implementation. Build it locally using the [Vise Forge build guide](docs/BUILD.md). [Upstream VISE downloads](https://github.com/letilav0/VISE/releases) and upstream compatibility information apply to letilav0's VISE. For this fork, use the [Vise Forge compatibility notes](docs/RELEASE.md).

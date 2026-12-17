@@ -1,46 +1,41 @@
 # Roadmap
 
-Vise Forge leads startup integration, host compatibility, the in-game menu and native entity management. Coordinate package, resource and launcher changes with Vehicle Forge. See the [companion roadmap](https://github.com/zexrox/vehicle-forge) and [contributor guide](CONTRIBUTING.md).
+Vise Forge owns the host adapter, startup lifecycle and in-game add-on management. Vehicle Forge owns Studio, the compiler and package preparation. Coordinate changes to the session index, runtime and runner contracts in both projects. [Vehicle Forge roadmap](https://github.com/zexrox/vehicle-forge/blob/main/ROADMAP.md) · [Contributor guide](CONTRIBUTING.md)
 
-[Open issues](https://github.com/zexrox/vise-forge/issues) · [P0 issues](https://github.com/zexrox/vise-forge/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22priority%3A%20P0%22) · [Good first issues](https://github.com/zexrox/vise-forge/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22)
+[Open issues](https://github.com/zexrox/vise-forge/issues) · [Open P0 issues](https://github.com/zexrox/vise-forge/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22priority%3A%20P0%22)
 
 ## Available today
 
-The VISE fork provides a synchronized startup adapter, an add-on menu, and native registration and spawning through the separately compiled Vehicle Forge runtime. Vodka 0.7.2 ABI 1 on title build 1.0.2.1 is the validated reference. The current preview ships as source.
+Vise Forge provides a synchronized startup adapter, discovers installed packages and lets users verify registration, spawn and enter add-ons through the menu. The public Kestrel test passed on Vodka 0.7.2 with Startup ABI 1 and title build 1.0.2.1. The source preview requires exact component pairing. The removal action checks ownership and occupancy, then waits for the original entity handle to disappear. [Acceptance and test limits](docs/RELEASE.md) · [Operator guide](docs/OPERATOR.md)
 
-## P0 — Accessibility, compatibility and stability
+## P0 — Native vehicle functionality
 
-P0 is the immediate development focus. Work on later priorities can proceed in parallel when it does not disrupt P0.
+**First milestone:** An independently compiled GLB add-on behaves like a stock vehicle through a complete native session. Confirm registration, spawn, ordinary animated entry, driving, exit, removal and respawn. Verify correct native behavior in-game and keep comparison results for the unchanged stock vehicle. [Entity lifecycle](https://github.com/zexrox/vise-forge/issues/5)
 
-- Make both tools usable by non-technical users with a guided setup wizard, ready-to-use builds and installers, automated dependency detection and installation, and straightforward updates.
-- Build on the local package workflow with one-click installation and removal, a lightweight mod manager, automatic package compatibility checks, backups and rollback.
-- Improve automatic title and runner detection, qualify newer runners and title builds, standardize runtime integration and reduce runner-specific dependencies.
-- Improve crash prevention, recovery, diagnostics, actionable errors, resource preparation and cache management. Pursue safe installation that leaves original game files untouched.
-- Strengthen reproducible local builds and automated regressions. Use synthetic fixtures for portable checks and clearly separate native validation.
+Coordinate with Vehicle Forge on the contracts for [body articulation, skeletons and seating](https://github.com/zexrox/vehicle-forge/issues/13), [lighting and emissive states](https://github.com/zexrox/vehicle-forge/issues/14), [steering, wheels and suspension](https://github.com/zexrox/vehicle-forge/issues/15), [materials](https://github.com/zexrox/vehicle-forge/issues/11), [collision](https://github.com/zexrox/vehicle-forge/issues/16), and [additional donors](https://github.com/zexrox/vehicle-forge/issues/17). Vise Forge provides the reference session, native lifecycle checks and diagnostics for the shared milestone.
 
-## P1 — Vehicle importing and asset processing
+## P0 — General compatibility and stability
 
-- Support direct GTA V vehicle conversion from YFT and YTD for both add-on and replacement sources. Expand format support across FBX, OBJ, glTF and DAE, including more Blender and Sketchfab exports.
-- Improve material and texture classification and assignment, native shader conversion, and recognition of paint, glass, chrome, rubber, plastic and emissive surfaces. Improve transparency, reflections and material rendering. Recognize normal, roughness, metallic and other texture maps.
-- Detect wheels, skeletons and components more reliably. Improve automatic scale, orientation and pivot correction, mesh validation, repair and optimization, and generated LODs.
-- Improve texture compression and optimization, multiple UV channels, batch imports, visual material and component editing, and complex or high-detail model support.
+- Qualify newer runners and title builds using explicit compatibility profiles and the exact native pair. Keep shared components compatible with upstream VISE where feasible. Preserve safe rejection, reduce runner-specific dependencies and document supported, experimental and untested configurations. [Host qualification](https://github.com/zexrox/vise-forge/issues/9) · [Pairing diagnostics](https://github.com/zexrox/vise-forge/issues/2)
+- Improve startup and shutdown reliability, streaming, resource ownership, collision checks for model IDs and resource names, error recovery and stock resource fallback. Coordinate install and staging failures with the compiler and keep originals intact. [Dispatcher regressions](https://github.com/zexrox/vise-forge/issues/3) · [VFS fallback](https://github.com/zexrox/vise-forge/issues/6) · [Package conflicts](https://github.com/zexrox/vehicle-forge/issues/4)
+- Measure menu performance and memory on reproducible synthetic inputs. Keep portable regression results separate from native spawn, behavior and shutdown evidence. [Performance baseline](https://github.com/zexrox/vise-forge/issues/8)
 
-## P1 — Core modding infrastructure
+## P0 — End-user accessibility
 
-- Version the vehicle add-on format and dependency model. Improve model ID and resource conflict checks, large-library support, stable SDK and runtime APIs, native metadata generation, and compilation, streaming and resource reliability.
-- Expand vehicle templates to motorcycles, trucks, buses, boats and specialized vehicles. Improve handling and vehicle property editing, skeleton and seating configuration, identity and localization, and workflows for editing or replacing existing vehicles.
-- Explore independent custom vehicle audio and collision and damage authoring. Improve live debugging and iteration. Dynamic registration and removal without restarting require native lifecycle research.
+- Report missing build inputs, unsupported pairing and empty or stale library indexes with clear recovery actions. Coordinate automatic dependency and runner detection and guided first-time setup with Studio. [Build prerequisites](https://github.com/zexrox/vise-forge/issues/1) · [Index diagnostics](https://github.com/zexrox/vise-forge/issues/4)
+- Work with Vehicle Forge on a lightweight player workflow for finished add-ons, including one-click install and removal, compatibility checks, and safe updates, backups and rollback. Players should eventually need neither authoring tools nor a terminal. Ready-to-use builds are a future goal subject to applicable distribution rights. [Player-only workflow](https://github.com/zexrox/vehicle-forge/issues/18)
 
-## P2 — Advanced vehicle customization
+## P1 — Complete vehicle integration
 
-- Explore tuning and upgrade parts, custom engine, exhaust and horn sounds, lights and indicators, dashboard instruments, animated components, liveries and paint.
-- Expand suspension, wheels, tires, steering-wheel and seating adjustments, armor and bulletproofing, doors, trunks and hoods, convertible roofs and trailers.
-- Investigate improved interiors, particles, advanced physics and drivetrain editing, vehicle extras and special abilities. Develop interactive 3D previews, visual collision and skeleton editors, and performance profiling as the relevant contracts are verified.
+- Stabilize the session-index, package and SDK interfaces. Improve support for multiple installed add-ons and shorten the in-game validation loop. [Session-index contract](https://github.com/zexrox/vise-forge/issues/7)
+- Coordinate native validation for audio and instruments, damage and detachable components, expanded handling and physics, improved interiors, visual editors and optimized LODs. Extend coverage to more vehicle classes and specialized vehicles, including safe workflows for existing vehicles.
 
-## P3 — Ecosystem and community
+## P2 — Extended import and customization
 
-- Explore a community mod browser and distribution platform, easier vehicle package sharing, reusable vehicle and material templates, and a community-maintained runner compatibility database.
-- Explore plugins, scripting, Blender integration and dedicated export tools. Improve tutorials, shared reverse-engineering notes, contributor onboarding, community compatibility testing and multilingual support.
-- Research compatibility with a future official PC version when it can be tested. Research native add-ons beyond vehicles, including objects, weapons, clothing, characters and map assets.
+Coordinate future GTA V YFT/YTD, OBJ, FBX and DAE support, Blender tools and batch import with Vehicle Forge. Plan runtime work for upgrade parts, liveries and advanced paint, special extras, specialized components, richer previews, particles and drivetrain customization after the essential native path has coverage. [Vehicle Forge import roadmap](https://github.com/zexrox/vehicle-forge/blob/main/ROADMAP.md#p2--extended-import-and-customization)
 
-Ready-to-use distribution, additional asset formats and advanced native authoring are goals. Support depends on verified implementation, authorized inputs and applicable distribution rights. See the [release notes](docs/RELEASE.md) for validated configurations. GitHub Issues tracks current tasks and priorities.
+## P3 — Long-term modding ecosystem
+
+Explore plugins and extensions, scripting interfaces, community libraries and distribution tooling, and multilingual support. Research future official PC compatibility and native add-ons beyond vehicles when relevant inputs and interfaces become available.
+
+Contributors can pursue later work in parallel. Give P0 the most development attention and use `research` for unsettled native behavior.
