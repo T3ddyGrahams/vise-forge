@@ -28,6 +28,16 @@ python tools/import_profiles.py $LocalViseCheckout
 
 The importer reads the two Git blobs, normalizes Windows line endings and verifies both pinned SHA-256 digests before copying. The checkout needs no runner, game exports or previous Forge installation. Keep these files local. Reproduction does not authorize redistribution.
 
-The build profile supplies code locations and version-specific bindings. The natives file supplies script native mappings. Without them the 40 portable tests omit vise.core.reliability, vise.offline.core.profiles, vise.offline.core.natives, vise.offline.core.native_abi_regression and vise.offline.core.code_locator. The full 45 cases still require separate gameplay validation.
+The build profile supplies code locations and version-specific bindings. The natives file supplies script native mappings. Without them the 40 portable tests omit vise.core.reliability, vise.offline.core.profiles, vise.offline.core.natives, vise.offline.core.native_abi_regression and vise.offline.core.code_locator. The full offline suite still requires separate gameplay validation.
+
+## Check the Vehicle Forge Runtime ABI
+
+Build Vehicle Forge Runtime against this checkout's sdk/include. Copy the exact Release vehicle_runtime.asi into the plugins subfolder of an empty test directory. Then run the Release smoke executable from the Vise Forge build against that copy.
+
+~~~powershell
+ & ./build/hosts/test-host/Release/vise_offline_smoke.exe vehicle_runtime $IsolatedRuntimePath
+~~~
+
+Use the path to the copied ASI for IsolatedRuntimePath. The test uses the VISE offline core to check incompatible ABI rejection, initialization, shutdown and second initialization. The ordinary adapter boot test checks the compiled core and XInput proxy separately. Neither test launches a title.
 
 See [Game Data & Resources](RESOURCES.md) for per-user storage and validated deployment. Keep all private inputs and generated profile files outside Git.
