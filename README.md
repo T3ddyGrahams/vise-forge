@@ -1,6 +1,6 @@
 # Vise Forge
 
-![Vise Forge — Native add-on management](assets/branding/banner.svg)
+![Vise Forge](https://raw.githubusercontent.com/zexrox/vise-forge/b8b22c12710a698cc28fae539cdcd3eb29322183/assets/branding/banner.svg)
 
 **Developer Preview · v0.1.0-dev.1 · Windows x64 · VISE ABI v1**
 
@@ -66,7 +66,7 @@ Use Windows x64 and a compatible build 1.0.2.1 for native work. Only a verified 
 
 [Developer quick start](docs/DEVELOPER.md) · [Interfaces](docs/API.md) · [Windows build](docs/BUILD.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md) · [Release notes](docs/RELEASE.md)
 
-![Contributors welcome](assets/branding/contributors.svg)
+![Vise Forge](https://raw.githubusercontent.com/zexrox/vise-forge/b8b22c12710a698cc28fae539cdcd3eb29322183/assets/branding/contributors.svg)
 
 ## Why this fork exists
 
