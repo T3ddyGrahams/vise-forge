@@ -7,7 +7,8 @@ You need [Git for Windows](https://git-scm.com/install/windows), [Python 3.12 x6
 ~~~powershell
 git clone https://github.com/letilav0/VISE.git ../vise-authorized
 python tools/Prepare-NativeHeaders.py ../vise-authorized
+python tools/import_profiles.py ../vise-authorized
 ./tools/Build.ps1
 ~~~
 
-The helper reads only five blobs at the pinned revision and verifies SHA-256 before writing. It refuses to overwrite a different file. CMake refuses missing or altered inputs. The populated headers are ignored by Git and must stay local. Keep their applicable upstream and third-party notices when using them. Public CI checks the source export and does not compile native targets without the external inputs. After supplying the headers, the normal build enables the original SDK, menu, VFS and tracker. See [optional test profiles](BUILD.md) and [host pairing](RELEASE.md) for separate prerequisites. A rebuilt module needs its own pairing review before deployment.
+The header helper reads only five blobs at the pinned revision and verifies SHA-256 before writing. The profile helper prepares the two matching JSON files from the same authorized checkout and verifies them before copying to the per-user cache. An independently supplied matching profile directory can be selected with Prepare-Profiles.ps1. The generated inputs stay local. CMake refuses missing or altered headers. Public CI checks the source export and does not compile native targets without the external inputs. After supplying the headers, the normal build enables the original SDK, menu, VFS and tracker. See [test profiles](BUILD.md) and [host pairing](RELEASE.md) for separate prerequisites. A rebuilt module needs its own pairing review before deployment.
