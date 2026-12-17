@@ -30,6 +30,10 @@ The importer reads the two Git blobs, normalizes Windows line endings and verifi
 
 The build profile supplies code locations and version-specific bindings. The natives file supplies script native mappings. Without them the 40 portable tests omit vise.core.reliability, vise.offline.core.profiles, vise.offline.core.natives, vise.offline.core.native_abi_regression and vise.offline.core.code_locator. The full offline suite still requires separate gameplay validation.
 
+## Companion Cargo build on Windows
+
+If Cargo hits a Git checkout path-length error while building the companion encoder or runner, set `$env:CARGO_HOME = 'E:\ForgeCargo'` in the same PowerShell session before retrying. Use a short path on a writable local drive. See the [Vehicle Forge Windows build guide](https://github.com/zexrox/vehicle-forge/blob/main/docs/BUILD.md#windows-path-length-workaround) for the encoder command.
+
 ## Check the Vehicle Forge Runtime ABI
 
 Build Vehicle Forge Runtime against this checkout's sdk/include. Copy the exact Release vehicle_runtime.asi into the plugins subfolder of an empty test directory. Then run the Release smoke executable from the Vise Forge build against that copy.
