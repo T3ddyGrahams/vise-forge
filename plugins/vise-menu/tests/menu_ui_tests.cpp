@@ -1,3 +1,4 @@
+#include "../src/addon_index.hpp"
 #include "../src/explosion_catalog.hpp"
 #include "../src/input_nav.hpp"
 #include "../src/leonida_landmarks.hpp"
@@ -7532,6 +7533,10 @@ void test_wave7_objects_models_wardrobe_and_text_input() {
 namespace vise_menu {
 
 struct TrainerTestAccess {
+    static MenuPage spawner(Trainer& trainer, const forge_index::Snapshot& index) {
+        return trainer.build_vehicle_spawner_page(index);
+    }
+
     static void seed_morphed_state(Trainer& trainer,
                                    vise::NativeHandle orig_ped,
                                    uint64_t orig_model_hash,
@@ -7646,6 +7651,48 @@ struct TrainerTestAccess {
 } // namespace vise_menu
 
 namespace {
+
+void test_addon_spawner_messages() {
+    using namespace vise_menu;
+    using forge_index::Source;
+    using forge_index::Status;
+    Trainer trainer;
+    const auto verify = [&](Status status, const char* label, const char* recovery,
+                            Source source = Source::current) {
+        forge_index::Snapshot snapshot{status, {}, source};
+        const bool listed = status == Status::ready || status == Status::partial || status == Status::mismatch;
+        if (listed) snapshot.packages.push_back({"demo_car", "Demo car", natives::model_hash64("demo_car")});
+
+        const auto page = TrainerTestAccess::spawner(trainer, snapshot);
+        CHECK(page.id == "veh_spawner");
+        CHECK(!page.rows.empty() && page.rows.front().label == "INSTALLED ADD-ONS");
+        int notices = 0;
+        bool spawn = false, enter = false, registration = false, search = false;
+        for (const auto& row : page.rows) {
+            if (row.right_text == "INFO") {
+                ++notices;
+                CHECK(row.label == label);
+                CHECK(row.description.find(recovery) != std::string::npos);
+                CHECK(!row.on_activate);
+            }
+            if (row.label == "Demo car / Spawn") spawn = !!row.on_activate;
+            if (row.label == "Demo car / Spawn and enter") enter = !!row.on_activate;
+            if (row.label == "Check registration / Demo car") registration = !!row.on_activate;
+            if (row.target_menu == "veh_search") search = true;
+        }
+        CHECK(notices == (status == Status::ready ? 0 : 1));
+        CHECK(spawn == listed && enter == listed && registration == listed);
+        CHECK(search);
+    };
+    verify(Status::missing, "Add-on list missing", "runner profile");
+    verify(Status::unreadable, "Cannot read add-on list", "VehicleForge/addons.tsv");
+    verify(Status::unreadable, "Cannot read add-on list", "VehicleSDKStudio/addons.tsv", Source::legacy);
+    verify(Status::empty, "Add-on list empty", "Install a vehicle");
+    verify(Status::invalid, "Invalid add-on list", "Check installed packages");
+    verify(Status::partial, "Some add-ons skipped", "rebuild startup");
+    verify(Status::mismatch, "Add-on list out of date", "rebuild startup");
+    verify(Status::ready, "", "");
+}
 
 void test_noclip_safety_and_protagonist_reselect() {
     using namespace vise_menu;
@@ -11165,6 +11212,7 @@ int main() {
     test_wave5_kits_atmosphere_compass_and_opacity();
     test_wave6_bookmarks_fun_and_input_suppression();
     test_wave7_objects_models_wardrobe_and_text_input();
+    test_addon_spawner_messages();
     test_noclip_safety_and_protagonist_reselect();
     test_wave8_opt_in_hotkeys_and_ped_quick_picks();
     test_wave9_firstperson_clear_area_and_weapon_loadouts();
