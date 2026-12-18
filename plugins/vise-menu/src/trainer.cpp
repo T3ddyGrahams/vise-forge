@@ -9161,6 +9161,21 @@ MenuRow Trainer::make_vehicle_spawn_row(const std::string& model, const std::str
 }
 
 MenuPage Trainer::build_vehicle_spawner_page() {
+    // A session snapshot. Never query game state from the menu renderer.
+    static const auto index = [] {
+        const auto environment_path = [](const wchar_t* key) -> std::filesystem::path {
+            wchar_t value[32768]{};
+            const auto size = GetEnvironmentVariableW(key, value, 32768);
+            if (!size || size >= 32768) return {};
+            return value;
+        };
+        return forge_index::load(environment_path(L"LOCALAPPDATA"),
+                                 environment_path(L"VISE_STARTUP_RESOURCES"));
+    }();
+    return build_vehicle_spawner_page(index);
+}
+
+MenuPage Trainer::build_vehicle_spawner_page(const forge_index::Snapshot& index) {
     std::vector<std::string> favs;
     size_t preset_count = 0u;
     size_t recent_count = 0u;
@@ -9173,35 +9188,48 @@ MenuPage Trainer::build_vehicle_spawner_page() {
 
     MenuPage p{};
     p.id = "veh_spawner";
-    // A session snapshot. Never query game state from the menu renderer.
-    struct Installed { std::string id, name; uint64_t hash; };
-    static const auto packages = [] {
-        std::vector<Installed> result;
-        wchar_t root[32768]{};
-        const auto size = GetEnvironmentVariableW(L"LOCALAPPDATA", root, 32768);
-        if (!size || size >= 32768) return result;
-        auto in = forge_index::open(root);
-        std::string line;
-        while (result.size()<256 && std::getline(in,line)) {
-            std::istringstream input(line);
-            std::string id, hex, name;
-            if (!std::getline(input,id,'\t') || !std::getline(input,hex,'\t') || !std::getline(input,name)) continue;
-            if (id.empty() || id.size()>48 || name.empty() || name.size()>400 ||
-                id.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789_")!=std::string::npos ||
-                hex.size()!=16 || hex.find_first_not_of("0123456789abcdef")!=std::string::npos) continue;
-            const auto hash=natives::model_hash64(id.c_str());
-            if (hash && hash==std::strtoull(hex.c_str(),nullptr,16)) result.push_back({id,name,hash});
-        }
-        return result;
-    }();
-    if (!packages.empty()) {
-        p.rows.push_back(make_section("INSTALLED ADD-ONS"));
+    p.rows.push_back(make_section("INSTALLED ADD-ONS"));
+    const auto explain = [&](const char* label, const char* recovery) {
+        p.rows.push_back(make_action(label, recovery, {}, "INFO"));
+    };
+    using forge_index::Status;
+    switch (index.status) {
+    case Status::missing:
+        explain("Add-on list missing",
+                "Check the runner profile in Vehicle Forge. Close the runner, rebuild startup and restart.");
+        break;
+    case Status::unreadable:
+        explain("Cannot read add-on list",
+                index.source == forge_index::Source::legacy
+                    ? "Check read access to VehicleSDKStudio/addons.tsv in the legacy profile, then restart."
+                    : "Check read access to VehicleForge/addons.tsv in this runner profile, then restart.");
+        break;
+    case Status::empty:
+        explain("Add-on list empty",
+                "Install a vehicle in Vehicle Forge, then rebuild startup with the runner closed and restart.");
+        break;
+    case Status::invalid:
+        explain("Invalid add-on list",
+                "No valid entries. Check installed packages in Vehicle Forge, then rebuild startup and restart.");
+        break;
+    case Status::partial:
+        explain("Some add-ons skipped",
+                "Some entries are invalid. Check the packages in Vehicle Forge, rebuild startup and restart.");
+        break;
+    case Status::mismatch:
+        explain("Add-on list out of date",
+                "The list differs from the startup session. Close the runner, rebuild startup in Vehicle Forge and restart.");
+        break;
+    case Status::ready:
+        break;
+    }
+    if (!index.packages.empty()) {
         if (GetEnvironmentVariableW(L"VEHICLE_SDK_ROAD_INSPECTION",nullptr,0)) {
             p.rows.push_back(make_action("Test airfield","Private session only",[this]{
                 enqueue([this]{begin_ground_sweep_teleport(get_player_ped(),-4257.f,5549.9f,"SDK airfield");});
             }));
         }
-        for (const auto& a:packages) {
+        for (const auto& a : index.packages) {
             for (const bool enter:{false,true}) {
                 p.rows.push_back(make_action(a.name+(enter?" / Spawn and enter":" / Spawn"),a.id,
                     [this,a,enter]{ enqueue([this,a,enter]{

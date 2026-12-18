@@ -1298,23 +1298,139 @@ void test_script_task_token_cache() {
     CHECK(cache.lookup(0x400000u, kTab1, 3u, kHash1) == 0u);
 }
 
+void test_addon_index() {
+    using forge_index::Status;
+    using vise_menu::natives::joaat32;
+    using vise_menu::natives::model_hash64;
+    ScopedTempDir fixture("addon_profiles");
+    const auto legacy = fixture.path / "VehicleSDKStudio" / "addons.tsv";
+    const auto current = fixture.path / "VehicleForge" / "addons.tsv";
+    const auto resources = fixture.path / "resources.tsv";
+    std::filesystem::create_directories(legacy.parent_path());
+    std::filesystem::create_directories(current.parent_path());
+
+    const auto hex = [](uint64_t value, int width) {
+        char buffer[17]{};
+        std::snprintf(buffer, sizeof(buffer), "%0*llx", width, static_cast<unsigned long long>(value));
+        return std::string(buffer);
+    };
+    const auto record = [&](const std::string& id) {
+        return id + "\t" + hex(model_hash64(id), 16) + "\tDemo car\n";
+    };
+    const auto manifest = [&](const std::string& id) {
+        std::string rows;
+        for (const auto* tier : {"", "_hi", "_mid"}) {
+            const auto stem = id + tier;
+            rows += stem + ".zft\t" + hex(model_hash64(stem), 16) + "\n";
+        }
+        const auto info = id + "_vehicleinfostr";
+        return rows + info + ".zmt\t" + hex(joaat32(info), 8) + "\n";
+    };
+    const auto read = [&] { return forge_index::load(fixture.path, resources); };
+    const auto check_status = [&](Status expected, size_t count = 0) {
+        const auto snapshot = read();
+        CHECK(snapshot.status == expected);
+        CHECK(snapshot.packages.size() == count);
+    };
+    CHECK(forge_index::load({}).status == Status::unreadable);
+    check_status(Status::missing);
+    std::filesystem::create_directory(legacy);
+    check_status(Status::unreadable);
+    CHECK(read().source == forge_index::Source::legacy);
+    std::filesystem::remove(legacy);
+    std::ofstream(legacy) << record("x") << record("1car");
+    std::ofstream(resources) << manifest("demo_car");
+    check_status(Status::ready, 2);
+    std::filesystem::remove(resources);
+    std::ofstream(legacy) << record("legacy_car");
+    const auto fallback = read();
+    CHECK(fallback.status == Status::ready);
+    CHECK(fallback.packages.size() == 1 && fallback.packages[0].id == "legacy_car");
+
+    // A present current index must never silently resurrect the legacy list.
+    std::filesystem::create_directory(current);
+    check_status(Status::unreadable);
+    CHECK(read().source == forge_index::Source::current);
+    std::filesystem::remove(current);
+    std::ofstream(current).close();
+    check_status(Status::empty);
+    const auto car = record("demo_car");
+    const auto prefix = car.substr(0, car.rfind('\t') + 1);
+    for (const std::string& bad : std::vector<std::string>{
+             "not a record", "\n", "demo\t0000000000000000\tWrong hash", record("bad-id"),
+             record("x"), record("1car"), record("_demo"), prefix + "car\xff", prefix + "\x80",
+             prefix + "\xc0\xaf", prefix + "\xe2\x82", prefix + "\xed\xa0\x80", prefix + "\xf4\x90\x80\x80",
+             record(std::string(49, 'a')), "demo\tshort\tBad hash", prefix, prefix + "   ",
+             prefix + "extra\tfield", prefix + std::string(401, 'a'), prefix + std::string(1, '\0')}) {
+        std::ofstream(current) << bad;
+        CHECK(read().status == Status::invalid);
+    }
+    std::ofstream(current, std::ios::binary) << prefix << "Coupé\r\n";
+    const auto utf8 = read();
+    CHECK(utf8.status == Status::ready && utf8.packages.size() == 1 && utf8.packages[0].name == "Coupé");
+
+    std::ofstream(current) << record("a1") << record(std::string(48, 'b')) << prefix << "東京 🏁\n";
+    check_status(Status::ready, 3);
+    std::ofstream(current) << record("_demo") << car << prefix << "bad\xff\n";
+    const auto partial = read();
+    CHECK(partial.status == Status::partial);
+    CHECK(partial.packages.size() == 1 && partial.packages[0].id == "demo_car" &&
+          partial.packages[0].hash == model_hash64("demo_car") && partial.packages[0].name == "Demo car");
+    std::ofstream(current) << car.substr(0, car.size() - 1); // No final newline.
+    check_status(Status::ready, 1);
+
+    // Missing, incomplete and corrupt startup evidence cannot establish staleness.
+    const auto van = manifest("demo_van");
+    std::ofstream(resources).close();
+    check_status(Status::ready, 1);
+    std::ofstream(resources) << van.substr(0, van.find('\n') + 1);
+    check_status(Status::ready, 1);
+    std::ofstream(resources) << van << "bad\n";
+    check_status(Status::ready, 1);
+    std::ofstream(resources) << van << van;
+    check_status(Status::ready, 1);
+    std::ofstream(resources) << van.substr(0, van.find('\t') + 1) << "0000000000000000" << van.substr(van.find('\n'));
+    check_status(Status::ready, 1);
+
+    for (const auto* id : {"z", "1car", "_demo"}) {
+        std::ofstream(resources) << manifest(id);
+        check_status(Status::ready, 1);
+    }
+    // demo_car_hi.zft cannot be both a base model and the first car's high tier.
+    // An extra unrelated tier would make the total file count look correct.
+    const auto overlap = manifest("demo_car_hi");
+    std::ofstream(resources) << manifest("demo_car") << overlap.substr(overlap.find('\n') + 1)
+                             << "orphan.zft\t" << hex(model_hash64("orphan"), 16) << "\n";
+    check_status(Status::ready, 1);
+
+    std::ofstream(resources) << manifest("demo_car") << manifest("demo_car_vehicleinfostr");
+    check_status(Status::ready, 1);
+
+    std::ofstream(resources) << van;
+    CHECK(forge_index::load(fixture.path).status == Status::ready);
+    check_status(Status::mismatch, 1);
+    std::ofstream(current).close();
+    check_status(Status::mismatch);
+    std::ofstream(current) << car << record("demo_van");
+    check_status(Status::mismatch, 2);
+    std::ofstream(resources) << van << manifest("demo_car")
+                             << "demo_car_handlinginfo.zmt\t" << hex(joaat32("demo_car_handlinginfo"), 8) << "\n";
+    check_status(Status::ready, 2);
+    std::ofstream(current) << car;
+    check_status(Status::mismatch, 1);
+
+    // Preserve the existing cap and duplicate policy without comparing a partial set.
+    std::ofstream many(current);
+    for (int i = 0; i < 257; ++i) many << car;
+    many.close();
+    const auto capped = read();
+    CHECK(capped.packages.size() == 256 && capped.status == Status::ready);
+}
+
 } // namespace
 
 int main() {
-    {
-        ScopedTempDir fixture("addon_profiles");
-        const auto old = fixture.path / "VehicleSDKStudio";
-        const auto active = fixture.path / "VehicleForge";
-        std::filesystem::create_directories(old);
-        std::filesystem::create_directories(active);
-        std::ofstream(old / "addons.tsv") << "legacy";
-        CHECK(forge_index::open(fixture.path).get() == 'l');
-        std::ofstream(active / "addons.tsv") << "forge_kestrel";
-        CHECK(forge_index::open(fixture.path).get() == 'f');
-        std::ofstream(active / "addons.tsv", std::ios::trunc).close();
-        CHECK(forge_index::open(fixture.path).get() == EOF);
-        CHECK(!forge_index::open(fixture.path / "other").is_open());
-    }
+    test_addon_index();
     test_input_nav();
     test_menu_settings();
     test_vehicle_favorites();
@@ -1336,6 +1452,6 @@ int main() {
         std::fprintf(stderr, "vise_menu_portable_tests: %d failure(s)\n", g_failures);
         return EXIT_FAILURE;
     }
-    std::printf("vise_menu_portable_tests: PASS (16/16 suites)\n");
+    std::printf("vise_menu_portable_tests: PASS (17/17 suites)\n");
     return EXIT_SUCCESS;
 }

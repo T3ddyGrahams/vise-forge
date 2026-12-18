@@ -30,6 +30,8 @@
 #include <unordered_map>
 #include <vector>
 
+namespace forge_index { struct Snapshot; }
+
 namespace vise_menu {
 
 // Vehicle Cannon launch pose. Spawn is always in front of the ped along the
@@ -1187,6 +1189,7 @@ private:
     MenuPage build_vehicle_mods_page();
     MenuPage build_vehicle_extras_page();
     MenuPage build_vehicle_spawner_page();
+    MenuPage build_vehicle_spawner_page(const forge_index::Snapshot& index);
     MenuPage build_vehicle_favorites_page();
     MenuPage build_vehicle_recent_page();
     MenuPage build_vehicle_search_page();
